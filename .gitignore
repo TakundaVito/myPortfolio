@@ -1,0 +1,10 @@
+node_modules/
+.env
+data.sqlite
+data.sqlite-journal
+data.sqlite-wal
+data.sqlite-shm
+sessions.sqlite
+public/uploads/projects/*
+!public/uploads/projects/.gitkeep
+.DS_Store

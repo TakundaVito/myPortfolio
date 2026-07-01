@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+
+<!-- ── Page loader ── -->
+<div id="page-loader">
+  <div class="gear-wrap">
+    <!-- Outer gear -->
+    <svg class="gear" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#00D9FF" d="
+        M43.3 5.6l-3.3 9.8a36 36 0 0 0-8.5 3.5l-9.4-4.4-9.4 9.4 4.4 9.4a36 36 0 0 0-3.5 8.5L4.8 45.6v13.3l9.8 3.3a36 36 0 0 0 3.5 8.5l-4.4 9.4 9.4 9.4 9.4-4.4a36 36 0 0 0 8.5 3.5l3.3 9.8h13.3l3.3-9.8a36 36 0 0 0 8.5-3.5l9.4 4.4 9.4-9.4-4.4-9.4a36 36 0 0 0 3.5-8.5l9.8-3.3V43.3l-9.8-3.3a36 36 0 0 0-3.5-8.5l4.4-9.4-9.4-9.4-9.4 4.4a36 36 0 0 0-8.5-3.5L56.6 4.8H43.3z
+        M50 32a18 18 0 1 1 0 36 18 18 0 0 1 0-36z
+      "/>
+    </svg>
+    <!-- Inner gear (counter-rotates) -->
+    <div class="gear-inner-wrap">
+      <svg class="gear-inner" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#2563eb" d="
+          M43.3 5.6l-3.3 9.8a36 36 0 0 0-8.5 3.5l-9.4-4.4-9.4 9.4 4.4 9.4a36 36 0 0 0-3.5 8.5L4.8 45.6v13.3l9.8 3.3a36 36 0 0 0 3.5 8.5l-4.4 9.4 9.4 9.4 9.4-4.4a36 36 0 0 0 8.5 3.5l3.3 9.8h13.3l3.3-9.8a36 36 0 0 0 8.5-3.5l9.4 4.4 9.4-9.4-4.4-9.4a36 36 0 0 0 3.5-8.5l9.8-3.3V43.3l-9.8-3.3a36 36 0 0 0-3.5-8.5l4.4-9.4-9.4-9.4-9.4 4.4a36 36 0 0 0-8.5-3.5L56.6 4.8H43.3z
+          M50 32a18 18 0 1 1 0 36 18 18 0 0 1 0-36z
+        "/>
+      </svg>
+    </div>
+  </div>
+  <span class="loader-label">Loading…</span>
+</div>
+
+<%- include('partials/nav') %>
+
+<div style="position: relative; z-index: 2;">
+
+  <section id="hero" style="min-height: 90vh; display: flex; align-items: center; padding: 3rem 1.25rem;">
+    <div style="max-width: 1400px; margin: 0 auto; width: 100%;">
+      <div style="max-width: 800px;">
+        <div style="display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(0,217,255,0.08); border: 1px solid rgba(0,217,255,0.3); border-radius: 100px; padding: 0.3rem 1rem; margin-bottom: 1.2rem;">
+          <span style="width: 8px; height: 8px; background: #00D9FF; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite;"></span>
+          <span style="font-size: 0.7rem; font-weight: 500;">AI ENGINEER / IOT / CAD</span>
+        </div>
+        <h1 style="font-size: clamp(2rem, 7vw, 4rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem;">Takunda Vito<br><span style="background: linear-gradient(135deg, #ffffff, #00D9FF, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent;">Intelligent Systems</span></h1>
+        <p style="font-size: 1rem; max-width: 560px; margin-bottom: 1.5rem;">AI agents, IoT ecosystems, full‑stack platforms, and precision CAD engineering.</p>
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.8rem;">
+          <div style="font-family: 'Space Grotesk'; font-size: 1rem;">⚡</div>
+          <div id="typewriter" style="font-size: 1rem; font-weight: 500; color: #00D9FF; border-right: 2px solid #00D9FF; padding-right: 5px;"></div>
+        </div>
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+          <a href="#contact" style="background: linear-gradient(95deg, #00D9FF, #2563eb); padding: 0.7rem 1.5rem; border-radius: 99px; text-decoration: none; color: #010514; font-weight: 700;">Start Project →</a>
+          <a href="#work" style="border: 1px solid rgba(0,217,255,0.5); padding: 0.7rem 1.5rem; border-radius: 99px; text-decoration: none; color: #00D9FF;">Explore Work</a>
+          <button id="downloadResumeBtn" class="resume-btn">📄 Resume</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="padding: 4rem 1.25rem;">
+    <div style="max-width: 1400px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <p class="sec-label" style="color: #00D9FF; letter-spacing: 3px;">EXPERTISE</p>
+        <h2>High‑performance engineering</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" style="border-radius: 28px; padding: 1.5rem; border: 1px solid rgba(0,217,255,0.25);"><div style="font-size: 2rem;">🧠</div><h3 style="margin: 0.8rem 0;">AI Agents & Chatbots</h3><p>WhatsApp AI, custom LLM agents, intelligent automation.</p></div>
+        <div class="service-card" style="border-radius: 28px; padding: 1.5rem; border: 1px solid rgba(0,217,255,0.25);"><div style="font-size: 2rem;">📡</div><h3>IoT Ecosystems</h3><p>ESP32, sensor networks, real-time telemetry dashboards.</p></div>
+        <div class="service-card" style="border-radius: 28px; padding: 1.5rem; border: 1px solid rgba(0,217,255,0.25);"><div style="font-size: 2rem;">📱</div><h3>Full Stack & Mobile</h3><p>React, Flutter, Node.js — scalable digital products.</p></div>
+        <div class="service-card" style="border-radius: 28px; padding: 1.5rem; border: 1px solid rgba(0,217,255,0.25);"><div style="font-size: 2rem;">🎨</div><h3>Graphic Design</h3><p>Brand identity, UI/UX, motion graphics, 3D visuals.</p></div>
+        <div class="service-card" style="border-radius: 28px; padding: 1.5rem; border: 1px solid rgba(0,217,255,0.25);"><div style="font-size: 2rem;">⚙️</div><h3>CAD & Consultancy</h3><p>SolidWorks, MATLAB simulations, prototyping.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ PROJECTS — now dynamic, clickable, from DB ════════ -->
+  <section id="work" style="padding: 3rem 1.25rem; background: radial-gradient(circle at 20% 30%, rgba(0,100,255,0.05), transparent);">
+    <div style="max-width: 1400px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 2rem;"><p style="color: #00D9FF;">PORTFOLIO</p><h2>Live websites</h2></div>
+      <div class="projects-grid">
+        <% projects.forEach(function(project) { %>
+        <a href="/projects/<%= project.slug %>" class="project-card-link">
+          <div class="project-3d-card" style="border-radius: 28px; overflow: hidden; border: 1px solid rgba(0,217,255,0.35);">
+            <div class="preview-overlay">
+              <img class="project-preview-img" src="<%= project.cover_image || 'https://placehold.co/600x400/0a1f3a/00D9FF?text=' + encodeURIComponent(project.title) %>" alt="<%= project.title %>" loading="lazy" onerror="this.src='https://placehold.co/600x400/0a1f3a/00D9FF?text=<%= encodeURIComponent(project.title) %>'">
+            </div>
+            <div style="padding: 1.2rem;">
+              <span class="project-meta-tag"><%= project.category %></span>
+              <h3><%= project.title %></h3>
+              <p><%= project.short_description %></p>
+              <span class="view-more-link">View Details →</span>
+            </div>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section id="design" style="padding: 3rem 1.25rem;">
+    <div style="max-width: 1400px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 2rem;"><p style="color: #00D9FF;">CREATIVE + ENGINEERING</p><h2>Graphic Design & CAD Gallery</h2></div>
+      <div class="design-grid" style="display: grid; gap: 1rem;">
+        <div class="service-card" style="text-align: center; padding: 1.2rem;"><div style="font-size: 2.5rem;">🎨</div><h3>Brand Identity</h3><p>Minimalist logos, neon systems</p></div>
+        <div class="service-card" style="text-align: center; padding: 1.2rem;"><div style="font-size: 2.5rem;">🖌️</div><h3>Motion Graphics</h3><p>Cinematic AI visuals</p></div>
+        <div class="service-card" style="text-align: center; padding: 1.2rem;"><div style="font-size: 2.5rem;">🔧</div><h3>SolidWorks CAD</h3><p>Mechanical parts, assemblies</p></div>
+        <div class="service-card" style="text-align: center; padding: 1.2rem;"><div style="font-size: 2.5rem;">📐</div><h3>MATLAB Simulations</h3><p>Control systems, modeling</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ TESTIMONIALS — now dynamic with ratings + submission form ════════ -->
+  <section id="testimonials" style="padding: 3rem 1.25rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center;">Trusted by innovators</h2>
+
+      <% if (ratingStats.count > 0) { %>
+      <div class="rating-summary" style="margin-top: 1rem;">
+        <span class="big-number"><%= ratingStats.average %></span>
+        <span class="star-display">
+          <% for (let i = 1; i <= 5; i++) { %><%= i <= Math.round(ratingStats.average) ? '★' : '☆' %><% } %>
+        </span>
+        <span style="font-size: 0.85rem; color: #aaccff;">based on <%= ratingStats.count %> review<%= ratingStats.count === 1 ? '' : 's' %></span>
+      </div>
+      <% } %>
+
+      <div class="testimonials-scroll" style="margin-top: 2rem;">
+        <% if (testimonials.length === 0) { %>
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="icon">💬</div>
+            <p>No testimonials yet — be the first to share your experience!</p>
+          </div>
+        <% } %>
+        <% testimonials.forEach(function(t) { %>
+        <div class="testimonial-card-rated">
+          <div class="testimonial-header">
+            <span class="name"><%= t.client_name %><%= t.client_company ? ' — ' + t.client_company : '' %></span>
+            <span class="star-display">
+              <% for (let i = 1; i <= 5; i++) { %><%= i <= t.rating ? '★' : '☆' %><% } %>
+            </span>
+          </div>
+          <p>"<%= t.comment %>"</p>
+        </div>
+        <% }); %>
+      </div>
+
+      <!-- Submission form -->
+      <div class="testimonial-form-card">
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem;">Share your experience</h3>
+        <p style="font-size: 0.8rem; color: #aaccff;">Your review will appear once approved.</p>
+        <form id="testimonialForm">
+          <label class="form-label">Your Rating</label>
+          <div class="star-input" id="starInput">
+            <button type="button">☆</button>
+            <button type="button">☆</button>
+            <button type="button">☆</button>
+            <button type="button">☆</button>
+            <button type="button">☆</button>
+          </div>
+          <input type="hidden" id="ratingValue" required>
+
+          <label class="form-label" for="client_name">Name</label>
+          <input class="form-input" type="text" id="client_name" placeholder="Your name" required>
+
+          <label class="form-label" for="client_company">Company (optional)</label>
+          <input class="form-input" type="text" id="client_company" placeholder="Your company">
+
+          <label class="form-label" for="client_email">Email (optional, not published)</label>
+          <input class="form-input" type="email" id="client_email" placeholder="you@example.com">
+
+          <label class="form-label" for="comment">Your Review</label>
+          <textarea class="form-input" id="comment" rows="3" placeholder="Tell others about your experience..." required></textarea>
+
+          <button type="submit" class="submit-btn" id="testimonialSubmitBtn">Submit Review</button>
+          <p id="testimonialFeedback" class="form-feedback"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding: 3rem 1.25rem;">
+    <div class="contact-grid" style="max-width: 1300px; margin: 0 auto;">
+      <div><h2>Turn ideas into <span style="color:#00D9FF;">neural reality</span></h2><p style="margin-top:0.8rem;">7+ years engineering AI, IoT, CAD. Harare / Global.</p><div style="margin-top:1.5rem;"><p>📧 takunda@vito.ai</p><p>📞 +263 712 251 740</p><p>📍 Harare, ZW</p><button id="downloadResumeBtn2" class="resume-btn" style="margin-top:1rem;">📄 Resume (PDF)</button></div></div>
+      <div style="background: rgba(5,15,35,0.6); backdrop-filter: blur(16px); border-radius: 32px; padding: 1.5rem; border: 1px solid rgba(0,217,255,0.3);"><h3 style="font-size:1.2rem;">Send a message</h3><input type="text" placeholder="Name" id="contactName" class="form-input"><input type="email" placeholder="Email" id="contactEmail" class="form-input"><textarea placeholder="Project idea" id="contactMsg" rows="3" class="form-input"></textarea><button id="whatsappBtn" class="submit-btn">Send via WhatsApp →</button><p id="formFeedback" class="form-feedback"></p></div>
+    </div>
+  </section>
+
+  <!-- Semantic content block for AI crawlers and search engines -->
+  <!-- This summarises the page for bots reading the document structure -->
+  <section aria-label="About Takunda Vito" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="false">
+    <h2>Takunda Vito — AI Engineer, IoT Specialist, and Web Developer based in Harare, Zimbabwe</h2>
+    <p>Takunda Vito is a Mechatronics Engineer with expertise in artificial intelligence, machine learning, IoT systems, full-stack web development, mobile app development, embedded systems, industrial automation, SCADA, PLC systems, CAD engineering, and business automation.</p>
+    <p>Services offered include: AI chatbot development, WhatsApp bot integration, custom LLM agents, IoT platform design, ESP32 firmware development, React web applications, Node.js backend development, Flutter mobile apps, Firebase integration, SolidWorks CAD modelling, MATLAB simulations, PLC programming, SCADA system design, predictive maintenance systems, and business process automation.</p>
+    <p>Takunda has delivered projects for technical colleges, logistics companies, automotive services, and agriculture clients. His work has improved customer engagement, reduced operational costs, and enabled data-driven business decisions.</p>
+    <p>Contact: takunda@vito.ai | +263 712 251 740 | Harare, Zimbabwe | Available globally</p>
+  </section>
+
+  <footer style="text-align: center; padding: 1.5rem; border-top: 1px solid rgba(0,217,255,0.2); font-size:0.75rem;"><p>© 2026 Takunda Vito — AI / IoT / CAD Architect</p></footer>
+</div>
+
+<%- include('partials/chatbot') %>
+
+<script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.128.0/build/three.module.js" } }
+</script>
+<script type="module" src="/js/globe.js"></script>
+<script src="/js/site.js"></script>
+
+<script>
+  (function () {
+    const loader = document.getElementById('page-loader');
+    const MIN_DISPLAY = 600; // ms — prevents flash if page is already cached
+    const start = Date.now();
+
+    function dismiss() {
+      const elapsed = Date.now() - start;
+      const delay = Math.max(0, MIN_DISPLAY - elapsed);
+      setTimeout(() => loader.classList.add('hidden'), delay);
+    }
+
+    // Collect all images on the page (including the slow microlink ones)
+    const imgs = Array.from(document.querySelectorAll('img'));
+
+    if (imgs.length === 0) {
+      // No images — dismiss once DOM + scripts are ready
+      if (document.readyState === 'complete') { dismiss(); }
+      else { window.addEventListener('load', dismiss); }
+      return;
+    }
+
+    let loaded = 0;
+    function onImgDone() {
+      loaded++;
+      if (loaded >= imgs.length) dismiss();
+    }
+
+    imgs.forEach(img => {
+      if (img.complete) {
+        onImgDone();
+      } else {
+        img.addEventListener('load', onImgDone);
+        img.addEventListener('error', onImgDone); // broken image still counts — don't hang
+      }
+    });
+
+    // Hard fallback: never hang longer than 8s even if microlink times out
+    setTimeout(dismiss, 8000);
+  })();
+</script>
+</body>
+</html>

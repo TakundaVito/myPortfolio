@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { ogImage: project.cover_image }) %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "<%= project.title %>",
+  "description": "<%= project.short_description %>",
+  "creator": { "@type": "Person", "name": "Takunda Vito" },
+  "image": "<%= project.cover_image || '' %>"
+}
+</script>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="gear-wrap">
+    <svg class="gear" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#00D9FF" d="M43.3 5.6l-3.3 9.8a36 36 0 0 0-8.5 3.5l-9.4-4.4-9.4 9.4 4.4 9.4a36 36 0 0 0-3.5 8.5L4.8 45.6v13.3l9.8 3.3a36 36 0 0 0 3.5 8.5l-4.4 9.4 9.4 9.4 9.4-4.4a36 36 0 0 0 8.5 3.5l3.3 9.8h13.3l3.3-9.8a36 36 0 0 0 8.5-3.5l9.4 4.4 9.4-9.4-4.4-9.4a36 36 0 0 0 3.5-8.5l9.8-3.3V43.3l-9.8-3.3a36 36 0 0 0-3.5-8.5l4.4-9.4-9.4-9.4-9.4 4.4a36 36 0 0 0-8.5-3.5L56.6 4.8H43.3zM50 32a18 18 0 1 1 0 36 18 18 0 0 1 0-36z"/>
+    </svg>
+    <div class="gear-inner-wrap">
+      <svg class="gear-inner" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#2563eb" d="M43.3 5.6l-3.3 9.8a36 36 0 0 0-8.5 3.5l-9.4-4.4-9.4 9.4 4.4 9.4a36 36 0 0 0-3.5 8.5L4.8 45.6v13.3l9.8 3.3a36 36 0 0 0 3.5 8.5l-4.4 9.4 9.4 9.4 9.4-4.4a36 36 0 0 0 8.5 3.5l3.3 9.8h13.3l3.3-9.8a36 36 0 0 0 8.5-3.5l9.4 4.4 9.4-9.4-4.4-9.4a36 36 0 0 0 3.5-8.5l9.8-3.3V43.3l-9.8-3.3a36 36 0 0 0-3.5-8.5l4.4-9.4-9.4-9.4-9.4 4.4a36 36 0 0 0-8.5-3.5L56.6 4.8H43.3zM50 32a18 18 0 1 1 0 36 18 18 0 0 1 0-36z"/>
+      </svg>
+    </div>
+  </div>
+  <span class="loader-label">Loading…</span>
+</div>
+
+<%- include('partials/nav') %>
+
+<div style="position: relative; z-index: 2;">
+  <section style="padding: 2.5rem 1.25rem; max-width: 1000px; margin: 0 auto;">
+    <a href="/#work" class="back-link">← Back to all projects</a>
+
+    <span class="project-meta-tag"><%= project.category %></span>
+    <h1 style="font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0.5rem 0 1rem;"><%= project.title %></h1>
+    <p style="font-size: 1rem; max-width: 700px;"><%= project.short_description %></p>
+
+    <img class="detail-hero-img" src="<%= project.cover_image || 'https://placehold.co/1200x600/0a1f3a/00D9FF?text=' + encodeURIComponent(project.title) %>" alt="<%= project.title %>" style="margin-top: 1.5rem;" loading="lazy">
+
+    <div class="detail-meta-grid">
+      <% if (project.client) { %>
+      <div class="meta-item"><div class="label">Client</div><div class="value"><%= project.client %></div></div>
+      <% } %>
+      <% if (project.year) { %>
+      <div class="meta-item"><div class="label">Year</div><div class="value"><%= project.year %></div></div>
+      <% } %>
+      <% if (project.live_url) { %>
+      <div class="meta-item"><div class="label">Live Site</div><div class="value"><a href="<%= project.live_url %>" target="_blank" rel="noopener" style="color:#00D9FF;">Visit →</a></div></div>
+      <% } %>
+      <div class="meta-item"><div class="label">Category</div><div class="value"><%= project.category %></div></div>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem;">About this project</h2>
+      <p style="font-size: 0.95rem; line-height: 1.7; white-space: pre-line;"><%= project.full_description %></p>
+    </div>
+
+    <% if (project.images && project.images.length > 0) { %>
+    <div style="margin-top: 2rem;">
+      <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Gallery</h2>
+      <div class="gallery-grid">
+        <% project.images.forEach(function(img) { %>
+        <img src="<%= img.image_path %>" alt="<%= img.caption || project.title %>" loading="lazy">
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+
+    <% if (project.live_url) { %>
+    <div style="margin-top: 2.5rem;">
+      <a href="<%= project.live_url %>" target="_blank" rel="noopener" style="background: linear-gradient(95deg, #00D9FF, #2563eb); padding: 0.8rem 1.8rem; border-radius: 99px; text-decoration: none; color: #010514; font-weight: 700; display: inline-block;">Visit Live Site →</a>
+    </div>
+    <% } %>
+  </section>
+
+  <% if (relatedProjects.length > 0) { %>
+  <section style="padding: 2rem 1.25rem 3rem; background: radial-gradient(circle at 20% 30%, rgba(0,100,255,0.05), transparent);">
+    <div style="max-width: 1400px; margin: 0 auto;">
+      <h2 style="text-align: center; margin-bottom: 1.5rem;">More projects</h2>
+      <div class="projects-grid">
+        <% relatedProjects.forEach(function(p) { %>
+        <a href="/projects/<%= p.slug %>" class="project-card-link">
+          <div class="project-3d-card" style="border-radius: 28px; overflow: hidden; border: 1px solid rgba(0,217,255,0.35);">
+            <div class="preview-overlay">
+              <img class="project-preview-img" src="<%= p.cover_image || 'https://placehold.co/600x400/0a1f3a/00D9FF?text=' + encodeURIComponent(p.title) %>" alt="<%= p.title %>" loading="lazy">
+            </div>
+            <div style="padding: 1.2rem;">
+              <span class="project-meta-tag"><%= p.category %></span>
+              <h3><%= p.title %></h3>
+              <p><%= p.short_description %></p>
+              <span class="view-more-link">View Details →</span>
+            </div>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <footer style="text-align: center; padding: 1.5rem; border-top: 1px solid rgba(0,217,255,0.2); font-size:0.75rem;"><p>© 2026 Takunda Vito — AI / IoT / CAD Architect</p></footer>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="Project image preview">
+</div>
+
+<%- include('partials/chatbot') %>
+
+<script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.128.0/build/three.module.js" } }
+</script>
+<script type="module" src="/js/globe.js"></script>
+<script src="/js/site.js"></script>
+<script>
+  (function () {
+    const loader = document.getElementById('page-loader');
+    const start = Date.now();
+    function dismiss() {
+      const delay = Math.max(0, 600 - (Date.now() - start));
+      setTimeout(() => loader.classList.add('hidden'), delay);
+    }
+    const imgs = Array.from(document.querySelectorAll('img'));
+    if (!imgs.length) { window.addEventListener('load', dismiss); return; }
+    let done = 0;
+    imgs.forEach(img => {
+      if (img.complete) { if (++done >= imgs.length) dismiss(); }
+      else { img.addEventListener('load', () => { if (++done >= imgs.length) dismiss(); }); img.addEventListener('error', () => { if (++done >= imgs.length) dismiss(); }); }
+    });
+    setTimeout(dismiss, 8000);
+  })();
+</script>
+</body>
+</html>

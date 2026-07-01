@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Takunda Vito</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a href="/admin" class="brand">⚡ Admin Panel</a>
+      <a href="/admin" class="admin-nav-link <%= locals.activeNav === 'dashboard' ? 'active' : '' %>">📊 Dashboard</a>
+      <a href="/admin/projects" class="admin-nav-link <%= locals.activeNav === 'projects' ? 'active' : '' %>">🗂️ Projects</a>
+      <a href="/admin/testimonials" class="admin-nav-link <%= locals.activeNav === 'testimonials' ? 'active' : '' %>">
+        💬 Testimonials
+        <% if (locals.pendingCount > 0) { %><span class="badge"><%= pendingCount %></span><% } %>
+      </a>
+      <a href="/" target="_blank" class="admin-nav-link">🌐 View Site</a>
+      <form action="/admin/logout" method="POST" style="margin-top: auto; padding-top: 1rem;">
+        <button type="submit" class="admin-nav-link" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;color:#f87171;">🚪 Logout</button>
+      </form>
+    </aside>
+
+    <main class="admin-main">
+      <%- body %>
+    </main>
+  </div>
+</body>
+</html>

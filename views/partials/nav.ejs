@@ -1,0 +1,38 @@
+<div class="cursor-follower" id="cursor"></div>
+
+<div class="overlay" id="overlayMenu"></div>
+<div class="sidebar" id="mobileSidebar">
+  <div class="close-sidebar" id="closeSidebarBtn">✕</div>
+  <a href="/#hero">Home</a>
+  <a href="/#services">Services</a>
+  <a href="/#work">Work</a>
+  <a href="/#design">Design & CAD</a>
+  <a href="/#testimonials">Testimonials</a>
+  <a href="/#contact">Contact</a>
+</div>
+
+<div id="canvas-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.7; filter: brightness(0.65) contrast(1.1);"></div>
+
+<nav style="position: sticky; top: 0; backdrop-filter: blur(16px); background: rgba(1,5,20,0.88); border-bottom: 1px solid rgba(0,217,255,0.3); padding: 0.8rem 0; z-index: 100;">
+  <div style="max-width: 1400px; margin: 0 auto; padding: 0 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+    <a href="/" style="display: flex; align-items: center; gap: 0.6rem;">
+      <svg width="40" height="40" viewBox="0 0 100 100" style="filter: drop-shadow(0 0 6px #00D9FF);">
+        <rect width="100" height="100" fill="#010514" rx="18" stroke="#00D9FF" stroke-width="1.5"/>
+        <path d="M25 50 L75 50 M50 25 L50 75 M15 35 L25 35 M75 35 L85 35 M15 65 L25 65 M75 65 L85 65 M35 15 L35 25 M65 15 L65 25 M35 75 L35 85 M65 75 L65 85" stroke="#00D9FF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="38" y="38" width="24" height="24" rx="4" fill="none" stroke="#00D9FF" stroke-width="2"/>
+        <circle cx="50" cy="50" r="6" fill="#00D9FF"/>
+        <text x="50" y="54" font-size="9" text-anchor="middle" fill="#010514" font-family="monospace" font-weight="bold">TV</text>
+      </svg>
+      <span style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.2rem; background: linear-gradient(135deg, #fff, #00D9FF); -webkit-background-clip: text; background-clip: text; color: transparent;">Takunda Vito</span>
+    </a>
+    <div class="desktop-nav">
+      <a href="/#hero">Home</a>
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/#design">Design & CAD</a>
+      <a href="/#testimonials">Testimonials</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburgerBtn">☰</button>
+  </div>
+</nav>

@@ -1,0 +1,41 @@
+<div class="admin-topbar">
+  <h1>Projects</h1>
+  <a href="/admin/projects/new" class="btn btn-primary">+ New Project</a>
+</div>
+
+<div class="admin-card">
+  <% if (projects.length === 0) { %>
+    <div class="empty-state">
+      <div class="icon">🗂️</div>
+      <p>No projects yet. Create your first one!</p>
+    </div>
+  <% } else { %>
+    <div class="table-scroll">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Cover</th><th>Title</th><th>Category</th><th>Status</th><th>Order</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% projects.forEach(function(p) { %>
+          <tr>
+            <td><img src="<%= p.cover_image || 'https://placehold.co/80x60/0a1f3a/00D9FF?text=%20' %>" alt="" style="width:60px;height:42px;object-fit:cover;border-radius:6px;"></td>
+            <td><%= p.title %></td>
+            <td><%= p.category %></td>
+            <td><span class="status-pill <%= p.published ? 'status-published' : 'status-draft' %>"><%= p.published ? 'Published' : 'Draft' %></span></td>
+            <td><%= p.display_order %></td>
+            <td>
+              <div class="btn-row">
+                <a href="/admin/projects/<%= p.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+                <a href="/projects/<%= p.slug %>" target="_blank" class="btn btn-outline btn-sm">View</a>
+                <form action="/admin/projects/<%= p.id %>/delete" method="POST" onsubmit="return confirm('Delete this project? This cannot be undone.');">
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>

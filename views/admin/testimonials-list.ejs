@@ -1,0 +1,54 @@
+<div class="admin-topbar">
+  <h1>Testimonials</h1>
+</div>
+
+<div class="filter-tabs">
+  <a href="/admin/testimonials" class="filter-tab <%= !currentFilter ? 'active' : '' %>">All</a>
+  <a href="/admin/testimonials?status=pending" class="filter-tab <%= currentFilter === 'pending' ? 'active' : '' %>">Pending <% if (pendingCount > 0) { %>(<%= pendingCount %>)<% } %></a>
+  <a href="/admin/testimonials?status=approved" class="filter-tab <%= currentFilter === 'approved' ? 'active' : '' %>">Approved</a>
+  <a href="/admin/testimonials?status=rejected" class="filter-tab <%= currentFilter === 'rejected' ? 'active' : '' %>">Rejected</a>
+</div>
+
+<div class="admin-card">
+  <% if (testimonials.length === 0) { %>
+    <div class="empty-state">
+      <div class="icon">💬</div>
+      <p>No testimonials found for this filter.</p>
+    </div>
+  <% } else { %>
+    <div class="table-scroll">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Name</th><th>Rating</th><th>Comment</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% testimonials.forEach(function(t) { %>
+          <tr>
+            <td>
+              <%= t.client_name %>
+              <% if (t.client_company) { %><br><span style="color:#94a3b8; font-size:0.75rem;"><%= t.client_company %></span><% } %>
+            </td>
+            <td><span class="star-display"><% for(let i=1;i<=5;i++){ %><%= i<=t.rating?'★':'☆' %><% } %></span></td>
+            <td style="max-width: 320px;"><%= t.comment %></td>
+            <td><span class="status-pill status-<%= t.status %>"><%= t.status %></span></td>
+            <td><%= t.created_at.split(' ')[0] %></td>
+            <td>
+              <div class="btn-row">
+                <% if (t.status !== 'approved') { %>
+                <form action="/admin/testimonials/<%= t.id %>/approve" method="POST"><button class="btn btn-success btn-sm">Approve</button></form>
+                <% } %>
+                <% if (t.status !== 'rejected') { %>
+                <form action="/admin/testimonials/<%= t.id %>/reject" method="POST"><button class="btn btn-danger btn-sm">Reject</button></form>
+                <% } %>
+                <form action="/admin/testimonials/<%= t.id %>/delete" method="POST" onsubmit="return confirm('Permanently delete this testimonial?');">
+                  <button class="btn btn-outline btn-sm">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>

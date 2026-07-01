@@ -1,0 +1,116 @@
+<div class="admin-topbar">
+  <h1><%= project && project.id ? 'Edit Project' : 'New Project' %></h1>
+  <a href="/admin/projects" class="btn btn-outline">← Back to Projects</a>
+</div>
+
+<% if (typeof saved !== 'undefined' && saved) { %>
+  <div class="alert-banner alert-success">Project saved successfully.</div>
+<% } %>
+
+<% if (errors && errors.length > 0) { %>
+  <div class="alert-banner alert-error">
+    <% errors.forEach(function(e) { %><div><%= e %></div><% }); %>
+  </div>
+<% } %>
+
+<div class="admin-card">
+  <form method="POST" action="<%= project && project.id ? '/admin/projects/' + project.id + '/edit' : '/admin/projects/new' %>" enctype="multipart/form-data">
+    <div class="admin-form-group">
+      <label for="title">Project Title</label>
+      <input type="text" id="title" name="title" value="<%= project ? project.title : '' %>" required>
+    </div>
+
+    <div class="admin-form-group">
+      <label for="short_description">Short Description (shown on cards)</label>
+      <input type="text" id="short_description" name="short_description" value="<%= project ? project.short_description : '' %>" required>
+    </div>
+
+    <div class="admin-form-group">
+      <label for="full_description">Full Description (shown on project page)</label>
+      <textarea id="full_description" name="full_description" rows="6" required><%= project ? project.full_description : '' %></textarea>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label for="category">Category</label>
+        <input type="text" id="category" name="category" value="<%= project ? project.category : 'Web Development' %>">
+      </div>
+      <div class="admin-form-group">
+        <label for="client">Client</label>
+        <input type="text" id="client" name="client" value="<%= project ? (project.client || '') : '' %>">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label for="year">Year</label>
+        <input type="text" id="year" name="year" value="<%= project ? (project.year || '') : '' %>">
+      </div>
+      <div class="admin-form-group">
+        <label for="live_url">Live URL</label>
+        <input type="url" id="live_url" name="live_url" value="<%= project ? (project.live_url || '') : '' %>" placeholder="https://...">
+      </div>
+    </div>
+
+    <div class="admin-form-group">
+      <label for="cover_image_file">Cover Image — upload a file</label>
+      <input type="file" id="cover_image_file" name="cover_image_file" accept="image/*">
+      <% if (project && project.cover_image) { %>
+        <img src="<%= project.cover_image %>" class="thumb-preview" alt="Current cover">
+      <% } %>
+    </div>
+
+    <div class="admin-form-group">
+      <label for="cover_image_url">…or use an image URL instead</label>
+      <input type="url" id="cover_image_url" name="cover_image_url" value="<%= project && project.cover_image && project.cover_image.startsWith('http') ? project.cover_image : '' %>" placeholder="https://example.com/image.jpg">
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label for="display_order">Display Order (lower = shown first)</label>
+        <input type="number" id="display_order" name="display_order" value="<%= project ? project.display_order : 0 %>">
+      </div>
+      <div class="admin-form-group">
+        <label>&nbsp;</label>
+        <div class="checkbox-row">
+          <input type="checkbox" id="published" name="published" <%= !project || project.published ? 'checked' : '' %>>
+          <label for="published" style="margin:0;">Published (visible on site)</label>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" style="max-width: 240px;">Save Project</button>
+  </form>
+</div>
+
+<% if (project && project.id) { %>
+<div class="admin-card">
+  <h2>Gallery Images</h2>
+  <p style="font-size: 0.85rem; color: #aaccff; margin-bottom: 0.5rem;">Add extra images shown on the project detail page.</p>
+
+  <form method="POST" action="/admin/projects/<%= project.id %>/images" enctype="multipart/form-data" style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:flex-end;">
+    <div class="admin-form-group" style="flex:1; min-width:200px; margin-bottom:0;">
+      <label for="gallery_image">Image File</label>
+      <input type="file" id="gallery_image" name="gallery_image" accept="image/*" required>
+    </div>
+    <div class="admin-form-group" style="flex:1; min-width:160px; margin-bottom:0;">
+      <label for="caption">Caption (optional)</label>
+      <input type="text" id="caption" name="caption" placeholder="e.g. Homepage view">
+    </div>
+    <button type="submit" class="btn btn-primary" style="height: 42px;">+ Add</button>
+  </form>
+
+  <% if (project.images && project.images.length > 0) { %>
+  <div class="gallery-admin-grid">
+    <% project.images.forEach(function(img) { %>
+    <div class="gallery-admin-item">
+      <img src="<%= img.image_path %>" alt="<%= img.caption || '' %>">
+      <form action="/admin/projects/<%= project.id %>/images/<%= img.id %>/delete" method="POST" onsubmit="return confirm('Remove this image?');">
+        <button type="submit" title="Delete">✕</button>
+      </form>
+    </div>
+    <% }); %>
+  </div>
+  <% } %>
+</div>
+<% } %>
