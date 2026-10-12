@@ -168,6 +168,8 @@ router.get('/sitemap.xml', (req, res) => {
 
   const urls = [
     { loc: `${host}/`,           priority: '1.0', changefreq: 'weekly',  lastmod: now },
+    { loc: `${host}/emmaprep/privacy`, priority: '0.5', changefreq: 'yearly', lastmod: now },
+    { loc: `${host}/emmaprep/delete-account`, priority: '0.4', changefreq: 'yearly', lastmod: now },
     ...projects.map(p => ({
       loc: `${host}/projects/${p.slug}`,
       priority: '0.8',

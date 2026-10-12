@@ -58,6 +58,25 @@ router.get('/', (req, res) => {
   });
 });
 
+// ── English Prep legal pages ─────────────────────────────
+router.get('/emmaprep/privacy', (req, res) => {
+  const host = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+  res.render('emmaprep/privacy', {
+    pageTitle: 'English Prep Privacy Policy | Takunda Vito',
+    pageDescription: 'Privacy information for English Prep, an independent ZIMSEC English Language revision companion.',
+    canonicalUrl: `${host}/emmaprep/privacy`,
+  });
+});
+
+router.get('/emmaprep/delete-account', (req, res) => {
+  const host = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+  res.render('emmaprep/delete-account', {
+    pageTitle: 'Delete your English Prep account | Takunda Vito',
+    pageDescription: 'Request deletion of your English Prep account and associated personal data.',
+    canonicalUrl: `${host}/emmaprep/delete-account`,
+  });
+});
+
 // ── Project detail page ───────────────────────────────────
 router.get('/projects/:slug', (req, res) => {
   const project = Project.getBySlug(req.params.slug);
